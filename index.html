@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kari Engle (Angel Karma) — AI Audio Research, Creative Systems & Music</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#09090f',
+            card: '#12131f',
+            cardHover: '#181a2b',
+            cyanGlow: '#00f0ff',
+            magentaGlow: '#b829ea',
+            amberGlow: '#ffb703',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #09090f;
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+
+    /* Subtle radial ambient glow backdrop */
+    .ambient-backdrop {
+      background-image:
+        radial-gradient(circle at 15% 12%, rgba(0, 240, 255, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 85% 20%, rgba(184, 41, 234, 0.09) 0%, transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(255, 183, 3, 0.05) 0%, transparent 50%);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      inline-size: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1f2236;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00f0ff;
+    }
+
+    /* Neon border shimmer */
+    .neon-card {
+      background: linear-gradient(145deg, rgba(18, 19, 31, 0.94), rgba(12, 13, 22, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .neon-card:hover {
+      border-color: rgba(0, 240, 255, 0.38);
+      box-shadow: 0 10px 35px -10px rgba(0, 240, 255, 0.14), 0 0 20px -8px rgba(184, 41, 234, 0.18);
+      transform: translateY(-2px);
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #00f0ff 0%, #b829ea 55%, #ffb703 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    @keyframes pulseRing {
+      0%, 100% { opacity: 0.55; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.12); }
+    }
+    .pulse-dot {
+      animation: pulseRing 2.6s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="ambient-backdrop min-h-screen font-sans antialiased selection:bg-cyanGlow/25 selection:text-cyanGlow">
+
+  <!-- Toast Notification Banner (replaces alert/confirm) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl border border-cyanGlow/40 bg-card/95 px-4 py-3 text-sm text-slate-100 shadow-2xl backdrop-blur-md transition-all duration-300">
+    <div class="flex items-center gap-3">
+      <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-cyanGlow shadow-[0_0_10px_#00f0ff]"></span>
+      <p id="toastMessage" class="font-medium leading-snug"></p>
+    </div>
+  </div>
+
+  <!-- Top Utility & Google Scholar Deployment Bar -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-obsidian/85 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <!-- Brand / Node Identifier -->
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <div class="relative flex h-9 w-9 items-center justify-center rounded-xl border border-cyanGlow/40 bg-card shadow-[0_0_15px_rgba(0,240,255,0.18)]">
+          <svg class="h-5 w-5 text-cyanGlow transition-transform duration-500 group-hover:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="3" />
+            <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(30 12 12)" />
+            <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(150 12 12)" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-display text-sm font-bold tracking-wide text-white sm:text-base">KARI ENGLE</span>
+          <span class="block font-mono text-[11px] text-cyanGlow/90">ALIAS // ANGEL KARMA</span>
+        </div>
+      </a>
+
+      <!-- Navigation Links (Desktop) -->
+      <nav class="hidden items-center gap-6 text-xs font-medium uppercase tracking-wider text-slate-400 md:flex">
+        <a href="#interests" class="transition hover:text-cyanGlow">Interests</a>
+        <a href="#projects" class="transition hover:text-cyanGlow">Systems & Projects</a>
+        <a href="#works" class="transition hover:text-cyanGlow">Works & Demos</a>
+        <a href="#deploy" class="transition hover:text-amberGlow">Scholar Setup</a>
+      </nav>
+
+      <!-- Interactive Controls: Web Audio Synth + Scholar Export -->
+      <div class="flex items-center gap-2">
+        <button
+          id="audioToggleBtn"
+          type="button"
+          onclick="toggleQuantumSynth()"
+          aria-pressed="false"
+          title="Toggle Web Audio Quantum Harmonic Drone"
+          class="flex items-center gap-2 rounded-xl border border-magentaGlow/40 bg-card px-3 py-2 font-mono text-xs font-medium text-slate-200 transition hover:border-magentaGlow hover:bg-magentaGlow/10 active:scale-95"
+        >
+          <span id="audioDot" class="h-2 w-2 rounded-full bg-slate-500"></span>
+          <span id="audioLabel">Synth: OFF</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="downloadStandaloneHTML()"
+          title="Download single-file index.html to publish on Netlify Drop, Vercel, or GitHub Pages"
+          class="flex items-center gap-1.5 rounded-xl border border-cyanGlow/50 bg-cyanGlow/10 px-3 py-2 font-mono text-xs font-semibold text-cyanGlow transition hover:bg-cyanGlow hover:text-obsidian active:scale-95"
+        >
+          <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+          </svg>
+          <span>Download index.html</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 sm:pt-12">
+
+    <!-- 1. HERO / GOOGLE SCHOLAR HEADER -->
+    <section class="relative overflow-hidden rounded-3xl border border-white/10 bg-card/80 p-6 shadow-2xl backdrop-blur-md sm:p-10">
+      <!-- Interactive Quantum Wave Interference Canvas -->
+      <canvas id="waveCanvas" class="pointer-events-auto absolute inset-0 h-full w-full opacity-45"></canvas>
+
+      <div class="relative z-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+        <!-- Left Column: Identity, Affiliation, Bio -->
+        <div class="lg:col-span-8">
+          <div class="mb-4 inline-flex flex-wrap items-center gap-2 rounded-full border border-cyanGlow/30 bg-obsidian/80 px-3.5 py-1.5 font-mono text-xs text-cyanGlow">
+            <span class="pulse-dot h-2 w-2 rounded-full bg-cyanGlow"></span>
+            <span>INDEPENDENT RESEARCHER &amp; CREATIVE TECHNOLOGIST</span>
+            <span class="text-slate-600">|</span>
+            <span class="text-amberGlow">ψ(x,t) PHASE ACTIVE</span>
+          </div>
+
+          <h1 class="font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">
+            Kari Engle
+            <span class="mt-1 block text-xl font-semibold sm:mt-0 sm:inline sm:text-3xl">
+              <span class="text-slate-500"> / </span><span class="gradient-text">Angel Karma</span>
+            </span>
+          </h1>
+
+          <p class="mt-3 font-display text-base font-medium text-slate-200 sm:text-lg">
+            Independent AI Audio &amp; Creative Systems Researcher &bull; Music Producer &amp; Lyricist &bull; Full-Stack AI Workflow Developer
+          </p>
+
+          <!-- Affiliation & Location Metadata -->
+          <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs text-slate-400">
+            <span class="flex items-center gap-1.5">
+              <svg class="h-4 w-4 text-magentaGlow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+              </svg>
+              Affiliation: <strong class="font-semibold text-slate-200">Independent Researcher (The Next Dimension Studios)</strong>
+            </span>
+            <span class="flex items-center gap-1.5">
+              <svg class="h-4 w-4 text-amberGlow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              Gurley, Alabama (Tennessee Valley)
+            </span>
+          </div>
+
+          <p class="mt-5 max-w-3xl text-sm leading-relaxed text-slate-300 sm:text-base">
+            Bridging generative audio synthesis, psychoacoustic quality evaluation, full-stack LLM architectures, and conscious hip-hop storytelling. My work investigates how human vocal cadence, critical acoustic monitoring, and quantum wave-interference metaphors inform next-generation AI music tools and human-centered software systems.
+          </p>
+
+          <!-- Scholar & Action Pills -->
+          <div class="mt-6 flex flex-wrap items-center gap-3">
+            <a
+              href="https://scholar.google.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-semibold text-obsidian shadow-lg transition hover:bg-cyanGlow active:scale-95"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/>
+              </svg>
+              <span>Google Scholar Profile</span>
+            </a>
+
+            <button
+              type="button"
+              onclick="copyHomepageURL()"
+              class="inline-flex items-center gap-2 rounded-xl border border-cyanGlow/40 bg-obsidian/80 px-4 py-2.5 text-xs font-semibold text-cyanGlow transition hover:border-cyanGlow hover:bg-cyanGlow/10 active:scale-95"
+            >
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span>Copy Homepage URL</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="openContactModal()"
+              class="inline-flex items-center gap-2 rounded-xl border border-magentaGlow/45 bg-magentaGlow/10 px-4 py-2.5 text-xs font-semibold text-slate-100 transition hover:border-magentaGlow hover:bg-magentaGlow/20 active:scale-95"
+            >
+              <svg class="h-4 w-4 text-magentaGlow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              <span>Collaboration &amp; Inquiries</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Scholar Metrics & Quantum Phase Card -->
+        <div class="lg:col-span-4">
+          <div class="rounded-2xl border border-white/10 bg-obsidian/85 p-5 backdrop-blur-md">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+              <span class="font-mono text-xs font-semibold uppercase tracking-wider text-cyanGlow">Research &amp; Studio Telemetry</span>
+              <span class="rounded-md bg-amberGlow/15 px-2 py-0.5 font-mono text-[11px] text-amberGlow">2026</span>
+            </div>
+
+            <dl class="mt-4 grid grid-cols-2 gap-3">
+              <div class="rounded-xl border border-white/5 bg-card/90 p-3">
+                <dt class="font-mono text-[11px] text-slate-400">Core Domains</dt>
+                <dd class="mt-1 font-display text-2xl font-bold text-white">05</dd>
+                <span class="text-[11px] text-cyanGlow">AI Audio &bull; Full-Stack</span>
+              </div>
+              <div class="rounded-xl border border-white/5 bg-card/90 p-3">
+                <dt class="font-mono text-[11px] text-slate-400">Active Systems</dt>
+                <dd class="mt-1 font-display text-2xl font-bold text-white">04</dd>
+                <span class="text-[11px] text-magentaGlow">Prototypes &amp; QA</span>
+              </div>
+              <div class="rounded-xl border border-white/5 bg-card/90 p-3">
+                <dt class="font-mono text-[11px] text-slate-400">Audio Focus</dt>
+                <dd class="mt-1 font-display text-base font-bold text-amberGlow">Psychoacoustics</dd>
+                <span class="text-[11px] text-slate-400">Sibilance &amp; Phase QA</span>
+              </div>
+              <div class="rounded-xl border border-white/5 bg-card/90 p-3">
+                <dt class="font-mono text-[11px] text-slate-400">Wave Canvas</dt>
+                <dd id="waveReadout" class="mt-1 font-mono text-sm font-semibold text-cyanGlow">432 Hz / 0.85</dd>
+                <span class="text-[11px] text-slate-400">Click header to shift</span>
+              </div>
+            </dl>
+
+            <p class="mt-4 font-mono text-[11px] leading-relaxed text-slate-400">
+              Tip: Click anywhere on the header wave field to perturb phase nodes, or toggle <span class="text-magentaGlow">Synth</span> above for a Web Audio harmonic drone.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CORE AREAS OF INTEREST (Filterable Interactive Grid) -->
+    <section id="interests" class="mt-14 scroll-mt-24">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-cyanGlow">01 // SCHOLARLY &amp; CREATIVE TAXONOMY</span>
+          <h2 class="mt-1 font-display text-2xl font-bold text-white sm:text-3xl">Core Areas of Interest</h2>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filter areas of interest">
+          <button type="button" onclick="filterInterests('all')" data-filter="all" class="filter-btn active rounded-xl border border-cyanGlow bg-cyanGlow/15 px-3 py-1.5 font-mono text-xs font-medium text-cyanGlow transition">
+            All (5)
+          </button>
+          <button type="button" onclick="filterInterests('audio')" data-filter="audio" class="filter-btn rounded-xl border border-white/10 bg-card px-3 py-1.5 font-mono text-xs font-medium text-slate-300 transition hover:border-cyanGlow/40">
+            AI Audio &amp; Music
+          </button>
+          <button type="button" onclick="filterInterests('systems')" data-filter="systems" class="filter-btn rounded-xl border border-white/10 bg-card px-3 py-1.5 font-mono text-xs font-medium text-slate-300 transition hover:border-cyanGlow/40">
+            Full-Stack &amp; QA
+          </button>
+          <button type="button" onclick="filterInterests('quantum')" data-filter="quantum" class="filter-btn rounded-xl border border-white/10 bg-card px-3 py-1.5 font-mono text-xs font-medium text-slate-300 transition hover:border-cyanGlow/40">
+            Quantum &amp; Consciousness
+          </button>
+        </div>
+      </div>
+
+      <div id="interestGrid" class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <!-- Card 1 -->
+        <article data-category="audio" class="interest-card neon-card rounded-2xl p-6">
+          <div class="flex items-center justify-between">
+            <span class="rounded-lg bg-cyanGlow/10 px-2.5 py-1 font-mono text-xs font-semibold text-cyanGlow">AI AUDIO SYNTHESIS</span>
+            <span class="font-mono text-xs text-slate-500">#01</span>
+          </div>
+          <h3 class="mt-4 font-display text-lg font-bold text-white">Generative AI Audio &amp; Voice Synthesis</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            Exploring neural voice cloning, expressive vocal inflection tuning, and melody-to-track remix pipelines using ElevenLabs, Beatron, and custom acoustic evaluation workflows.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-1.5 font-mono text-[11px] text-cyanGlow/90">
+            <span class="rounded-md border border-cyanGlow/20 bg-obsidian px-2 py-0.5">ElevenLabs</span>
+            <span class="rounded-md border border-cyanGlow/20 bg-obsidian px-2 py-0.5">Beatron</span>
+            <span class="rounded-md border border-cyanGlow/20 bg-obsidian px-2 py-0.5">Inflection Tuning</span>
+            <span class="rounded-md border border-cyanGlow/20 bg-obsidian px-2 py-0.5">Artifact Detection</span>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article data-category="systems" class="interest-card neon-card rounded-2xl p-6">
+          <div class="flex items-center justify-between">
+            <span class="rounded-lg bg-magentaGlow/15 px-2.5 py-1 font-mono text-xs font-semibold text-magentaGlow">SYSTEMS ARCHITECTURE</span>
+            <span class="font-mono text-xs text-slate-500">#02</span>
+          </div>
+          <h3 class="mt-4 font-display text-lg font-bold text-white">Full-Stack AI Systems &amp; Web Audio</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            Architecting end-to-end generative web applications combining real-time Web Audio API synthesis, React interfaces, Node.js/Express APIs, WebSockets, and multi-model LLM routing.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-1.5 font-mono text-[11px] text-magentaGlow">
+            <span class="rounded-md border border-magentaGlow/25 bg-obsidian px-2 py-0.5">React &amp; Node.js</span>
+            <span class="rounded-md border border-magentaGlow/25 bg-obsidian px-2 py-0.5">Web Audio API</span>
+            <span class="rounded-md border border-magentaGlow/25 bg-obsidian px-2 py-0.5">OpenRouter LLMs</span>
+            <span class="rounded-md border border-magentaGlow/25 bg-obsidian px-2 py-0.5">MongoDB / Postgres</span>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article data-category="quantum" class="interest-card neon-card rounded-2xl p-6">
+          <div class="flex items-center justify-between">
+            <span class="rounded-lg bg-amberGlow/15 px-2.5 py-1 font-mono text-xs font-semibold text-amberGlow">QUANTUM &amp; QAI</span>
+            <span class="font-mono text-xs text-slate-500">#03</span>
+          </div>
+          <h3 class="mt-4 font-display text-lg font-bold text-white">Quantum Computing &amp; QAI Metaphors</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            Translating superposition, phase wave interference, quantum cryptography, and Born-rule probability collapse into interactive generative audio-visual engines and somatic mindfulness frameworks.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-1.5 font-mono text-[11px] text-amberGlow">
+            <span class="rounded-md border border-amberGlow/25 bg-obsidian px-2 py-0.5">Superposition</span>
+            <span class="rounded-md border border-amberGlow/25 bg-obsidian px-2 py-0.5">Phase Interference</span>
+            <span class="rounded-md border border-amberGlow/25 bg-obsidian px-2 py-0.5">Quantum Cryptography</span>
+            <span class="rounded-md border border-amberGlow/25 bg-obsidian px-2 py-0.5">Somatic Grounding</span>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article data-category="audio" class="interest-card neon-card rounded-2xl p-6">
+          <div class="flex items-center justify-between">
+            <span class="rounded-lg bg-cyanGlow/10 px-2.5 py-1 font-mono text-xs font-semibold text-cyanGlow">VOCAL &amp; LYRIC CRAFT</span>
+            <span class="font-mono text-xs text-slate-500">#04</span>
+          </div>
+          <h3 class="mt-4 font-display text-lg font-bold text-white">Conscious Hip-Hop Lyricism &amp; Performance</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            Composing storytelling rap across trap, West Coast boom-bap, and staccato piano arrangements—focusing on double-time cadence engineering, articulation drills, and studio headphone monitoring.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-1.5 font-mono text-[11px] text-cyanGlow/90">
+            <span class="rounded-md border border-cyanGlow/20 bg-obsidian px-2 py-0.5">Storytelling Rap</span>
+            <span class="rounded-md border border-cyanGlow/20 bg-obsidian px-2 py-0.5">Cadence &amp; Flow</span>
+            <span class="rounded-md border border-cyanGlow/20 bg-obsidian px-2 py-0.5">Acoustic Monitoring</span>
+          </div>
+        </article>
+
+        <!-- Card 5 -->
+        <article data-category="systems" class="interest-card neon-card rounded-2xl p-6 md:col-span-2 lg:col-span-2">
+          <div class="flex items-center justify-between">
+            <span class="rounded-lg bg-magentaGlow/15 px-2.5 py-1 font-mono text-xs font-semibold text-magentaGlow">HUMAN-CENTERED EVALUATION</span>
+            <span class="font-mono text-xs text-slate-500">#05</span>
+          </div>
+          <h3 class="mt-4 font-display text-lg font-bold text-white">Usability Engineering &amp; Human-Centered AI Evaluation</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            Conducting structured UX walkthroughs, functional QA regression testing, and fine-grained perceptual audio annotation. Focused on bridging the gap between raw generative model outputs and intuitive, reliable creator interfaces.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-1.5 font-mono text-[11px] text-magentaGlow">
+            <span class="rounded-md border border-magentaGlow/25 bg-obsidian px-2 py-0.5">UX Walkthroughs</span>
+            <span class="rounded-md border border-magentaGlow/25 bg-obsidian px-2 py-0.5">Functional QA</span>
+            <span class="rounded-md border border-magentaGlow/25 bg-obsidian px-2 py-0.5">Audio Annotation</span>
+            <span class="rounded-md border border-magentaGlow/25 bg-obsidian px-2 py-0.5">Prompt-to-Audio Alignment</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. FEATURED PROJECTS & TECHNICAL WORKS -->
+    <section id="projects" class="mt-16 scroll-mt-24">
+      <div>
+        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-magentaGlow">02 // ARCHITECTURES &amp; PROTOTYPES</span>
+        <h2 class="mt-1 font-display text-2xl font-bold text-white sm:text-3xl">Featured Systems &amp; Technical Works</h2>
+        <p class="mt-2 max-w-2xl text-sm text-slate-400">
+          Selected full-stack platforms, interactive audio-visual engines, and evaluation frameworks developed independently.
+        </p>
+      </div>
+
+      <div class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
+        <!-- Project 1: SoundForge AI -->
+        <div class="neon-card flex flex-col justify-between rounded-2xl p-6">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="rounded-full border border-cyanGlow/30 bg-cyanGlow/10 px-3 py-0.5 font-mono text-xs font-medium text-cyanGlow">
+                Full-Stack Generative Platform
+              </span>
+              <span class="font-mono text-xs text-slate-400">Node.js &bull; React &bull; MongoDB / PostgreSQL</span>
+            </div>
+
+            <h3 class="mt-4 font-display text-xl font-bold text-white">SoundForge AI</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+              An AI-assisted audio and lyrical composition platform engineered for songwriters and producers. Features structured prompt persistence across MongoDB and PostgreSQL schemas, multi-model LLM verse generation via OpenRouter, and an investor-ready full-stack deployment pipeline.
+            </p>
+          </div>
+
+          <div class="mt-6 border-t border-white/10 pt-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+              <span class="text-slate-400">Role: <strong class="text-slate-200">Lead Architect &amp; Developer</strong></span>
+              <span class="text-cyanGlow">Status: Production Prototype</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2: The Next Dimension Studios -->
+        <div class="neon-card flex flex-col justify-between rounded-2xl p-6">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="rounded-full border border-magentaGlow/35 bg-magentaGlow/10 px-3 py-0.5 font-mono text-xs font-medium text-magentaGlow">
+                Creator &amp; Rater Ecosystem
+              </span>
+              <span class="font-mono text-xs text-slate-400">WebSockets &bull; REST API &bull; Monetization</span>
+            </div>
+
+            <h3 class="mt-4 font-display text-xl font-bold text-white">The Next Dimension Studios</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+              A community-monetized AI songwriting and audio creation ecosystem designed to reward both original vocalists/producers and human quality evaluators. Integrates transparent creator attribution, interactive track feedback loops, and tiered monetization models.
+            </p>
+          </div>
+
+          <div class="mt-6 border-t border-white/10 pt-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+              <span class="text-slate-400">Role: <strong class="text-slate-200">Founder &amp; Creative Director</strong></span>
+              <span class="text-magentaGlow">Status: Active Venture</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3: Coordinates of Light & Quantum Synth -->
+        <div class="neon-card flex flex-col justify-between rounded-2xl p-6">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="rounded-full border border-amberGlow/35 bg-amberGlow/10 px-3 py-0.5 font-mono text-xs font-medium text-amberGlow">
+                Interactive Audio-Visual Engine
+              </span>
+              <span class="font-mono text-xs text-slate-400">Web Audio API &bull; HTML5 Canvas</span>
+            </div>
+
+            <h3 class="mt-4 font-display text-xl font-bold text-white">Coordinates of Light &amp; Quantum Synth</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+              Browser-native generative synthesizers and phase-interference visualizers modeling quantum superposition weights and Born-rule state collapse. Translates real-time harmonic frequency ratios into luminous geometric interference fields.
+            </p>
+          </div>
+
+          <div class="mt-6 border-t border-white/10 pt-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+              <span class="text-slate-400">Stack: <strong class="text-slate-200">Vanilla JS, Web Audio, Canvas 2D</strong></span>
+              <button type="button" onclick="toggleQuantumSynth()" class="text-amberGlow underline decoration-amberGlow/40 underline-offset-4 hover:text-white">
+                Test Live Drone &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 4: AI Audio & Psychoacoustic QA Methodology -->
+        <div class="neon-card flex flex-col justify-between rounded-2xl p-6">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="rounded-full border border-cyanGlow/30 bg-cyanGlow/10 px-3 py-0.5 font-mono text-xs font-medium text-cyanGlow">
+                Evaluation &amp; QA Framework
+              </span>
+              <span class="font-mono text-xs text-slate-400">Psychoacoustics &bull; Critical Listening</span>
+            </div>
+
+            <h3 class="mt-4 font-display text-xl font-bold text-white">AI Audio &amp; Psychoacoustic QA Methodology</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+              A structured diagnostic protocol for evaluating neural voice and music models. Systematically isolates high-frequency sibilance, stereo phase cancellation, micro-tempo drift, and lyrical prosody alignment under reference studio headphone monitoring.
+            </p>
+          </div>
+
+          <div class="mt-6 border-t border-white/10 pt-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+              <span class="text-slate-400">Domain: <strong class="text-slate-200">RLHF &amp; Generative Audio QA</strong></span>
+              <span class="text-cyanGlow">Protocol v2.4</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SELECTED AUDIO, SOFTWARE & WRITTEN WORKS (Scholar Citation Format) -->
+    <section id="works" class="mt-16 scroll-mt-24">
+      <div>
+        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-amberGlow">03 // PUBLICATIONS, PREPRINTS &amp; DEMOS</span>
+        <h2 class="mt-1 font-display text-2xl font-bold text-white sm:text-3xl">Selected Works &amp; Technical Reports</h2>
+        <p class="mt-2 text-sm text-slate-400">
+          Formatted for Google Scholar indexing and manual citation entry. Click <span class="font-mono text-cyanGlow">[Abstract]</span> on any item to expand details.
+        </p>
+      </div>
+
+      <div class="mt-6 divide-y divide-white/10 rounded-2xl border border-white/10 bg-card/85">
+        <!-- Entry 1 -->
+        <div class="p-5 sm:p-6">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div class="max-w-3xl">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="rounded-md bg-cyanGlow/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-cyanGlow">SOFTWARE / ARCHITECTURE</span>
+                <span class="font-mono text-xs text-slate-400">2026</span>
+              </div>
+              <h3 class="mt-2 font-display text-base font-bold text-white sm:text-lg">
+                SoundForge AI: Persistent Prompt-to-Audio Orchestration and Multi-Model Verse Synthesis
+              </h3>
+              <p class="mt-1 font-mono text-xs text-slate-400">
+                <strong class="text-slate-200">K. Engle (Angel Karma)</strong> &mdash; Independent Technical Report &amp; Full-Stack Release
+              </p>
+            </div>
+            <button type="button" onclick="toggleAbstract('abs1')" class="rounded-lg border border-white/15 bg-obsidian px-3 py-1.5 font-mono text-xs text-cyanGlow transition hover:border-cyanGlow">
+              [Abstract]
+            </button>
+          </div>
+          <div id="abs1" class="mt-3 hidden rounded-xl border border-white/5 bg-obsidian/90 p-4 text-xs leading-relaxed text-slate-300 sm:text-sm">
+            <strong>Abstract:</strong> Describes the system architecture of SoundForge AI, a web-based creative studio uniting large language model lyric generation with neural vocal synthesis. Details hybrid relational/document persistence (PostgreSQL and MongoDB) for iterative songwriting state tracking and low-latency API routing.
+          </div>
+        </div>
+
+        <!-- Entry 2 -->
+        <div class="p-5 sm:p-6">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div class="max-w-3xl">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="rounded-md bg-magentaGlow/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-magentaGlow">PAPER-DEMO / METHODOLOGY</span>
+                <span class="font-mono text-xs text-slate-400">2026</span>
+              </div>
+              <h3 class="mt-2 font-display text-base font-bold text-white sm:text-lg">
+                Perceptual Artifact Taxonomy in Generative Vocal &amp; Beat Synthesis: Sibilance, Phase Drift, and Prosody Alignment
+              </h3>
+              <p class="mt-1 font-mono text-xs text-slate-400">
+                <strong class="text-slate-200">K. Engle</strong> &mdash; Psychoacoustic Evaluation Notes, Gurley, AL
+              </p>
+            </div>
+            <button type="button" onclick="toggleAbstract('abs2')" class="rounded-lg border border-white/15 bg-obsidian px-3 py-1.5 font-mono text-xs text-cyanGlow transition hover:border-cyanGlow">
+              [Abstract]
+            </button>
+          </div>
+          <div id="abs2" class="mt-3 hidden rounded-xl border border-white/5 bg-obsidian/90 p-4 text-xs leading-relaxed text-slate-300 sm:text-sm">
+            <strong>Abstract:</strong> Presents a practical human-in-the-loop quality assurance rubric for evaluating AI-generated rap vocals and instrumental stems. Categorizes recurring synthesis artifacts—including metallic high-frequency sibilance, stereo phase smearing, and rhythmic pocket drift—and outlines prompt-conditioning mitigations.
+          </div>
+        </div>
+
+        <!-- Entry 3 -->
+        <div class="p-5 sm:p-6">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div class="max-w-3xl">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="rounded-md bg-amberGlow/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-amberGlow">INTERACTIVE DEMO</span>
+                <span class="font-mono text-xs text-slate-400">2025&ndash;2026</span>
+              </div>
+              <h3 class="mt-2 font-display text-base font-bold text-white sm:text-lg">
+                Coordinates of Light: Real-Time Quantum Wave-Interference Visualization Driven by Web Audio Harmonics
+              </h3>
+              <p class="mt-1 font-mono text-xs text-slate-400">
+                <strong class="text-slate-200">K. Engle (Angel Karma)</strong> &mdash; Interactive Web Audio Prototype
+              </p>
+            </div>
+            <button type="button" onclick="toggleAbstract('abs3')" class="rounded-lg border border-white/15 bg-obsidian px-3 py-1.5 font-mono text-xs text-cyanGlow transition hover:border-cyanGlow">
+              [Abstract]
+            </button>
+          </div>
+          <div id="abs3" class="mt-3 hidden rounded-xl border border-white/5 bg-obsidian/90 p-4 text-xs leading-relaxed text-slate-300 sm:text-sm">
+            <strong>Abstract:</strong> An interactive browser experiment mapping multi-oscillator Web Audio API harmonics onto two-dimensional wave-interference lattices. Demonstrates how user-controlled phase perturbations mirror quantum superposition and measurement collapse for meditative and educational exploration.
+          </div>
+        </div>
+
+        <!-- Entry 4 -->
+        <div class="p-5 sm:p-6">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div class="max-w-3xl">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="rounded-md bg-cyanGlow/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-cyanGlow">AUDIO / CREATIVE WORK</span>
+                <span class="font-mono text-xs text-slate-400">2025&ndash;2026</span>
+              </div>
+              <h3 class="mt-2 font-display text-base font-bold text-white sm:text-lg">
+                Nocturnal Telemetry &amp; Conscious Cadence Studies (Original Hip-Hop &amp; Hybrid AI Productions)
+              </h3>
+              <p class="mt-1 font-mono text-xs text-slate-400">
+                <strong class="text-slate-200">Angel Karma (K. Engle)</strong> &mdash; The Next Dimension Studios Catalog
+              </p>
+            </div>
+            <button type="button" onclick="toggleAbstract('abs4')" class="rounded-lg border border-white/15 bg-obsidian px-3 py-1.5 font-mono text-xs text-cyanGlow transition hover:border-cyanGlow">
+              [Abstract]
+            </button>
+          </div>
+          <div id="abs4" class="mt-3 hidden rounded-xl border border-white/5 bg-obsidian/90 p-4 text-xs leading-relaxed text-slate-300 sm:text-sm">
+            <strong>Abstract:</strong> A collection of original rap compositions and hybrid AI-assisted vocal arrangements exploring double-time rhythmic articulation, staccato piano motifs, and themes of resilience, consciousness, and technological independence.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. GOOGLE SCHOLAR DEPLOYMENT GUIDE CARD -->
+    <section id="deploy" class="mt-16 scroll-mt-24">
+      <div class="rounded-3xl border border-amberGlow/30 bg-gradient-to-br from-card via-card to-amberGlow/5 p-6 sm:p-8">
+        <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+          <div class="max-w-2xl">
+            <span class="font-mono text-xs font-semibold uppercase tracking-widest text-amberGlow">04 // PUBLISH TO GOOGLE SCHOLAR</span>
+            <h2 class="mt-1 font-display text-xl font-bold text-white sm:text-2xl">How to Link This Homepage to Your Google Scholar Profile</h2>
+            <ol class="mt-4 space-y-2 text-sm text-slate-300">
+              <li><strong class="font-mono text-cyanGlow">1. Download:</strong> Click <span class="font-mono text-white">Download index.html</span> in the top bar to save this complete single-file website.</li>
+              <li><strong class="font-mono text-cyanGlow">2. Publish Free via HTTPS:</strong> Drag and drop the file onto <strong>Netlify Drop</strong> (<span class="font-mono text-xs text-slate-400">app.netlify.com/drop</span>), <strong>Vercel</strong>, or a <strong>GitHub Pages</strong> repository to get an instant live HTTPS link.</li>
+              <li><strong class="font-mono text-cyanGlow">3. Attach to Google Scholar:</strong> Open <strong>Google Scholar &rarr; My profile &rarr; Edit (pencil icon)</strong>, paste your live HTTPS link into the <strong>Homepage</strong> field, and click <strong>Save</strong>.</li>
+            </ol>
+          </div>
+
+          <div class="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col">
+            <button
+              type="button"
+              onclick="downloadStandaloneHTML()"
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-amberGlow px-5 py-3 text-xs font-bold text-obsidian shadow-lg transition hover:bg-amberGlow/90 active:scale-95"
+            >
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+              </svg>
+              <span>Download index.html</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="copyScholarAffiliation()"
+              class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-obsidian px-5 py-3 text-xs font-semibold text-slate-200 transition hover:border-cyanGlow hover:text-cyanGlow active:scale-95"
+            >
+              <span>Copy Recommended Affiliation Text</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ABOUT THIS THEME (MIDNIGHT FREQUENCY) -->
+    <section id="theme-about" class="mt-12 scroll-mt-24">
+      <div class="neon-card relative overflow-hidden rounded-3xl p-6 sm:p-8">
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+          <div class="max-w-3xl">
+            <div class="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-magentaGlow">
+              <span class="h-2 w-2 rounded-full bg-magentaGlow shadow-[0_0_8px_#b829ea]"></span>
+              <span>ABOUT THIS THEME</span>
+            </div>
+            <h2 class="mt-1.5 font-display text-xl font-bold text-white sm:text-2xl">Midnight Frequency</h2>
+            <p class="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+              Built for late-night builders and sound architects. Deep shadow tones create a quiet, focused studio environment, punctuated by bioluminescent highlights that mirror vocal energy and wave physics. Interactive phase-shift visuals and ambient harmonic tones turn a static portfolio into a living audio-visual instrument.
+            </p>
+          </div>
+          <div class="shrink-0 font-mono text-xs text-slate-400 sm:text-right">
+            <span class="inline-block rounded-lg border border-cyanGlow/25 bg-obsidian/90 px-3 py-1.5 text-cyanGlow">
+              Obsidian &bull; Cyan &bull; Magenta &bull; Amber
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 bg-obsidian/90 py-8">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-center sm:flex-row sm:px-6 sm:text-left">
+      <div>
+        <p class="font-display text-sm font-semibold text-white">Kari Engle &bull; Angel Karma</p>
+        <p class="mt-0.5 font-mono text-xs text-slate-400">
+          Independent AI Audio &amp; Creative Systems Researcher &bull; Gurley, Alabama
+        </p>
+      </div>
+      <p class="max-w-md font-mono text-[11px] text-slate-500">
+        Deployment Tip: Upload this file to Netlify Drop or Vercel, then paste the live HTTPS URL into Google Scholar &gt; Edit Profile &gt; Homepage.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Contact / Collaboration Modal -->
+  <div id="contactModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/80 p-4 backdrop-blur-md">
+    <div class="w-full max-w-md rounded-2xl border border-magentaGlow/40 bg-card p-6 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-lg font-bold text-white">Connect with Kari Engle</h3>
+        <button type="button" onclick="closeContactModal()" class="rounded-lg p-1.5 text-slate-400 hover:bg-white/10 hover:text-white" aria-label="Close modal">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <p class="mt-2 text-xs leading-relaxed text-slate-300">
+        Available for AI audio evaluation, generative music collaboration, full-stack prototype consulting, and usability/QA research.
+      </p>
+
+      <div class="mt-4 space-y-3">
+        <div>
+          <label for="senderName" class="block font-mono text-[11px] uppercase text-slate-400">Your Name / Organization</label>
+          <input id="senderName" type="text" placeholder="e.g., Dr. Alex Rivera / Audio Lab" class="mt-1 w-full rounded-xl border border-white/10 bg-obsidian px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-cyanGlow focus:outline-none" />
+        </div>
+        <div>
+          <label for="senderTopic" class="block font-mono text-[11px] uppercase text-slate-400">Inquiry Topic</label>
+          <select id="senderTopic" class="mt-1 w-full rounded-xl border border-white/10 bg-obsidian px-3.5 py-2.5 text-sm text-white focus:border-cyanGlow focus:outline-none">
+            <option>AI Audio &amp; Psychoacoustic Evaluation</option>
+            <option>Full-Stack AI / Web Audio Development</option>
+            <option>Music Production / Vocal Collaboration (Angel Karma)</option>
+            <option>Academic / Preprint Discussion</option>
+          </select>
+        </div>
+        <div>
+          <label for="senderMsg" class="block font-mono text-[11px] uppercase text-slate-400">Message</label>
+          <textarea id="senderMsg" rows="3" placeholder="Share details about your project or research..." class="mt-1 w-full rounded-xl border border-white/10 bg-obsidian px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-cyanGlow focus:outline-none"></textarea>
+        </div>
+      </div>
+
+      <div class="mt-5 flex items-center justify-end gap-2">
+        <button type="button" onclick="closeContactModal()" class="rounded-xl border border-white/10 px-4 py-2 text-xs font-medium text-slate-300 hover:bg-white/5">
+          Cancel
+        </button>
+        <button type="button" onclick="copyInquiryDraft()" class="rounded-xl bg-gradient-to-r from-cyanGlow to-magentaGlow px-4 py-2 text-xs font-bold text-obsidian shadow-lg transition hover:opacity-95">
+          Copy Formatted Inquiry
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. TOAST NOTIFICATION SYSTEM (No alert/confirm used)
+    // =========================================================
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMessage');
+      if (!toast || !toastMsg) return;
+
+      toastMsg.textContent = message;
+      toast.classList.remove('hidden');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 4200);
+    }
+
+    // =========================================================
+    // 2. CLIPBOARD & GOOGLE SCHOLAR EXPORT HELPERS
+    // =========================================================
+    function copyTextFallback(text, successMessage) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMessage);
+      } catch (err) {
+        showToast('Unable to access clipboard automatically.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function copyHomepageURL() {
+      const currentURL = window.location.href;
+      if (currentURL.startsWith('http')) {
+        copyTextFallback(currentURL, 'Live Homepage URL copied! Paste it into Google Scholar > Edit Profile > Homepage.');
+      } else {
+        copyTextFallback(
+          'https://kari-engle-research.netlify.app',
+          'Template URL copied! Download index.html and deploy to Netlify Drop or Vercel for your live link.'
+        );
+      }
+    }
+
+    function copyScholarAffiliation() {
+      const affiliationText = 'Independent AI Audio & Creative Systems Researcher, The Next Dimension Studios';
+      copyTextFallback(affiliationText, 'Copied Affiliation: "' + affiliationText + '"');
+    }
+
+    function downloadStandaloneHTML() {
+      try {
+        const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'index.html';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showToast('Downloaded index.html — ready to upload to Netlify Drop, Vercel, or GitHub Pages!');
+      } catch (err) {
+        showToast('Download failed. Please try again.');
+      }
+    }
+
+    // =========================================================
+    // 3. FILTERABLE AREAS OF INTEREST & ABSTRACT TOGGLES
+    // =========================================================
+    function filterInterests(category) {
+      const cards = document.querySelectorAll('.interest-card');
+      const buttons = document.querySelectorAll('.filter-btn');
+
+      buttons.forEach((btn) => {
+        const isMatch = btn.getAttribute('data-filter') === category;
+        if (isMatch) {
+          btn.classList.add('border-cyanGlow', 'bg-cyanGlow/15', 'text-cyanGlow');
+          btn.classList.remove('border-white/10', 'bg-card', 'text-slate-300');
+        } else {
+          btn.classList.remove('border-cyanGlow', 'bg-cyanGlow/15', 'text-cyanGlow');
+          btn.classList.add('border-white/10', 'bg-card', 'text-slate-300');
+        }
+      });
+
+      cards.forEach((card) => {
+        const cardCat = card.getAttribute('data-category');
+        if (category === 'all' || cardCat === category) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    function toggleAbstract(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.toggle('hidden');
+    }
+
+    // =========================================================
+    // 4. CONTACT MODAL HANDLERS
+    // =========================================================
+    function openContactModal() {
+      const modal = document.getElementById('contactModal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeContactModal() {
+      const modal = document.getElementById('contactModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function copyInquiryDraft() {
+      const name = document.getElementById('senderName').value.trim() || 'Colleague';
+      const topic = document.getElementById('senderTopic').value;
+      const msg = document.getElementById('senderMsg').value.trim() || 'Interested in connecting regarding your AI audio and creative systems work.';
+
+      const formatted = `To: Kari Engle (Angel Karma)\nFrom: ${name}\nTopic: ${topic}\n\n${msg}`;
+      copyTextFallback(formatted, 'Inquiry message formatted and copied to clipboard!');
+      closeContactModal();
+    }
+
+    // =========================================================
+    // 5. INTERACTIVE QUANTUM PHASE-INTERFERENCE CANVAS
+    // =========================================================
+    const canvas = document.getElementById('waveCanvas');
+    const ctx = canvas ? canvas.getContext('2d') : null;
+    let phaseShift = 0.85;
+    let baseFreqHz = 432;
+    let timeTick = 0;
+
+    function resizeWaveCanvas() {
+      if (!canvas) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+    }
+
+    if (canvas) {
+      canvas.addEventListener('click', () => {
+        phaseShift = +(Math.random() * 1.8 + 0.2).toFixed(2);
+        const harmonicPool = [432, 528, 396, 639, 444];
+        baseFreqHz = harmonicPool[Math.floor(Math.random() * harmonicPool.length)];
+        const readout = document.getElementById('waveReadout');
+        if (readout) {
+          readout.textContent = `${baseFreqHz} Hz / ${phaseShift}`;
+        }
+        if (synthActive && osc1 && osc2 && audioCtx) {
+          osc1.frequency.setTargetAtTime(baseFreqHz * 0.5, audioCtx.currentTime, 0.25);
+          osc2.frequency.setTargetAtTime(baseFreqHz * 0.75, audioCtx.currentTime, 0.25);
+        }
+        showToast(`Quantum phase state shifted: ${baseFreqHz} Hz (φ = ${phaseShift})`);
+      });
+    }
+
+    function drawQuantumWaves() {
+      if (!ctx || !canvas) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const waves = [
+        { amp: 24, freq: 0.011, speed: 0.022, color: 'rgba(0, 240, 255, 0.35)' },
+        { amp: 18, freq: 0.017, speed: -0.016, color: 'rgba(184, 41, 234, 0.32)' },
+        { amp: 12, freq: 0.025, speed: 0.03, color: 'rgba(255, 183, 3, 0.22)' },
+      ];
+
+      waves.forEach((w, idx) => {
+        ctx.beginPath();
+        ctx.strokeStyle = w.color;
+        ctx.lineWidth = 1.6;
+        for (let x = 0; x <= canvas.width; x += 6) {
+          const envelope = Math.sin((x / canvas.width) * Math.PI);
+          const y =
+            canvas.height * 0.52 +
+            Math.sin(x * w.freq + timeTick * w.speed + phaseShift * (idx + 1)) * w.amp * envelope;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      });
+
+      timeTick += 1;
+      requestAnimationFrame(drawQuantumWaves);
+    }
+
+    // =========================================================
+    // 6. WEB AUDIO API QUANTUM HARMONIC DRONE (Optional Toggle)
+    // =========================================================
+    let audioCtx = null;
+    let osc1 = null;
+    let osc2 = null;
+    let masterGain = null;
+    let synthActive = false;
+
+    function toggleQuantumSynth() {
+      const btn = document.getElementById('audioToggleBtn');
+      const dot = document.getElementById('audioDot');
+      const label = document.getElementById('audioLabel');
+
+      try {
+        if (!synthActive) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!audioCtx) {
+            audioCtx = new AudioContextClass();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+
+          masterGain = audioCtx.createGain();
+          masterGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+          masterGain.gain.exponentialRampToValueAtTime(0.045, audioCtx.currentTime + 0.8);
+
+          osc1 = audioCtx.createOscillator();
+          osc2 = audioCtx.createOscillator();
+          osc1.type = 'sine';
+          osc2.type = 'triangle';
+
+          osc1.frequency.setValueAtTime(baseFreqHz * 0.5, audioCtx.currentTime); // 216 Hz root
+          osc2.frequency.setValueAtTime(baseFreqHz * 0.75, audioCtx.currentTime); // 324 Hz fifth
+
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(680, audioCtx.currentTime);
+
+          osc1.connect(filter);
+          osc2.connect(filter);
+          filter.connect(masterGain);
+          masterGain.connect(audioCtx.destination);
+
+          osc1.start();
+          osc2.start();
+          synthActive = true;
+
+          btn.setAttribute('aria-pressed', 'true');
+          dot.classList.remove('bg-slate-500');
+          dot.classList.add('bg-magentaGlow', 'shadow-[0_0_8px_#b829ea]');
+          label.textContent = 'Synth: ON';
+          showToast('Web Audio harmonic drone active (432 Hz / 5th interval).');
+        } else {
+          if (masterGain && audioCtx) {
+            masterGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.35);
+          }
+          setTimeout(() => {
+            if (osc1) { try { osc1.stop(); osc1.disconnect(); } catch (e) {} }
+            if (osc2) { try { osc2.stop(); osc2.disconnect(); } catch (e) {} }
+            osc1 = null;
+            osc2 = null;
+          }, 380);
+
+          synthActive = false;
+          btn.setAttribute('aria-pressed', 'false');
+          dot.classList.add('bg-slate-500');
+          dot.classList.remove('bg-magentaGlow', 'shadow-[0_0_8px_#b829ea]');
+          label.textContent = 'Synth: OFF';
+          showToast('Web Audio harmonic drone muted.');
+        }
+      } catch (err) {
+        showToast('Web Audio is blocked by browser autoplay settings.');
+      }
+    }
+
+    window.addEventListener('resize', resizeWaveCanvas);
+    window.onload = function () {
+      resizeWaveCanvas();
+      drawQuantumWaves();
+    };
+  </script>
+</body>
+</html>
